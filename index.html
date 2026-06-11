@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recargas FF Bolivia</title>
+
+<style>
+body{
+font-family:Arial,sans-serif;
+background:#071a52;
+margin:0;
+color:white;
+text-align:center;
+}
+
+header{
+background:#0b2d89;
+padding:20px;
+}
+
+h1{
+margin:0;
+}
+
+.container{
+padding:20px;
+max-width:500px;
+margin:auto;
+}
+
+input,select{
+width:100%;
+padding:12px;
+margin-top:10px;
+border:none;
+border-radius:8px;
+font-size:16px;
+}
+
+button{
+width:100%;
+padding:15px;
+margin-top:15px;
+background:#00bfff;
+color:white;
+border:none;
+border-radius:10px;
+font-size:18px;
+font-weight:bold;
+}
+
+#pago{
+display:none;
+margin-top:20px;
+background:#0b2d89;
+padding:15px;
+border-radius:10px;
+}
+
+img{
+width:250px;
+max-width:100%;
+border-radius:10px;
+background:white;
+padding:10px;
+}
+
+.whatsapp{
+display:inline-block;
+margin-top:15px;
+padding:12px 20px;
+background:#25D366;
+color:white;
+text-decoration:none;
+border-radius:10px;
+font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>💎 Recargas FF Bolivia 💎</h1>
+<p>Recargas rápidas para Free Fire</p>
+</header>
+
+<div class="container">
+
+<input type="text" id="idff" placeholder="Ingresa tu ID de Free Fire">
+
+<select id="diamantes">
+<option value="110 💎 - 15 Bs">110 💎 - 15 Bs</option>
+<option value="220 💎 - 25 Bs">220 💎 - 25 Bs</option>
+<option value="341 💎 - 40 Bs">341 💎 - 40 Bs</option>
+<option value="572 💎 - 55 Bs">572 💎 - 55 Bs</option>
+<option value="1166 💎 - 110 Bs">1166 💎 - 110 Bs</option>
+<option value="2398 💎 - 220 Bs">2398 💎 - 220 Bs</option>
+<option value="6160 💎 - 500 Bs">6160 💎 - 500 Bs</option>
+</select>
+
+<button onclick="comprar()">COMPRAR</button>
+
+<div id="pago">
+<h2>Escanea el QR y realiza el pago</h2>
+
+<img src="qr.jpg" alt="QR de pago">
+
+<p>Después del pago envíame un mensaje.</p>
+
+<a id="wa" class="whatsapp" target="_blank">
+📲 Enviar datos por WhatsApp
+</a>
+
+</div>
+
+</div>
+
+<script>
+function comprar(){
+
+let id=document.getElementById("idff").value;
+let paquete=document.getElementById("diamantes").value;
+
+if(id==""){
+alert("Ingresa tu ID de Free Fire");
+return;
+}
+
+document.getElementById("pago").style.display="block";
+
+let mensaje=
+"Hola, quiero comprar " +
+paquete +
+". Mi ID de Free Fire es: " +
+id;
+
+document.getElementById("wa").href=
+"https://wa.me/59174815183?text="+
+encodeURIComponent(mensaje);
+}
+</script>
+
+</body>
+</html>
